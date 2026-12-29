@@ -308,14 +308,14 @@ export function AiBanner({ mini, preview }) {
   );
 }
 
-export function OvWatchRows({ limit }) {
+export function OvWatchRows() {
   const { S, update, toast, gbp2 } = useStore();
   if (!S.watchlist.length) {
     return <div className="empty"><b>Watchlist is empty</b>Add a stock, fund or crypto to track it here.</div>;
   }
   return (
     <React.Fragment>
-      {S.watchlist.slice(0, limit || 4).map((sym) => {
+      {S.watchlist.map((sym) => {
         const c = CATALOGUE.filter((x) => x.sym === sym)[0];
         if (!c) return null;
         return (
@@ -490,7 +490,7 @@ export function DashboardCards({ preview, mini }) {
   const hits = q ? CATALOGUE.filter((c) => (c.sym + ' ' + c.name).toLowerCase().indexOf(q) > -1) : [];
 
   function addWatch(sym) {
-    update((d) => { d.watchlist.push(sym); });
+    update((d) => { if (d.watchlist.indexOf(sym) === -1) d.watchlist.push(sym); });
     setWatchOpen(false);
     setWatchQuery('');
     toast(sym + ' added to your watchlist.');
@@ -555,7 +555,7 @@ export function DashboardCards({ preview, mini }) {
               )}
           </div>
           <div id={isMini ? undefined : 'watchRows'}>
-            <OvWatchRows limit={4} />
+            <OvWatchRows />
           </div>
           {isMini ? null : (
             <div id="watchSearchWrap" hidden={!watchOpen}>
